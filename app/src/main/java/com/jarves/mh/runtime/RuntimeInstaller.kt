@@ -1037,7 +1037,7 @@ class RuntimeInstaller(private val context: Context) {
 
         val url = "${BuildConfig.RUNTIME_RELEASE_BASE_URL}/${bundle.fileName}"
         val downloadingLabel = str(R.string.rt_install_downloading_bundle, bundle.label)
-        downloadVerified(url, destination, bundle.sha256) { downloaded, total ->
+        downloadVerified(url, destination, bundle.sha256, expectedBytes = bundle.compressedBytes) { downloaded, total ->
             val ratio = if (total > 0) downloaded.toFloat() / total else 0f
             onProgress(RuntimeInstallProgress(downloadingLabel, from + ratio * (to - from), downloaded, total.takeIf { it > 0 }))
         }
@@ -1858,14 +1858,17 @@ printf '%s\n' '{"hookSpecificOutput":{"hookEventName":"PermissionRequest","decis
         destination: File,
         expectedChecksum: String,
         algorithm: String = "SHA-256",
+        expectedBytes: Long? = null,
         onBytes: suspend (downloaded: Long, total: Long) -> Unit,
     ) {
         destination.parentFile?.mkdirs()
-        if (destination.isFile && digest(destination, algorithm).equals(expectedChecksum, ignoreCase = true)) {
+        val temporary = File(destination.parentFile, "${destination.name}.part")
+        if (reuseVerifiedDownload(destination, temporary, expectedBytes) { file ->
+                digest(file, algorithm).equals(expectedChecksum, ignoreCase = true)
+            }) {
             onBytes(destination.length(), destination.length())
             return
         }
-        val temporary = File(destination.parentFile, "${destination.name}.part")
         var existing = temporary.takeIf(File::isFile)?.length() ?: 0L
         fun openDownload(): HttpURLConnection = (URL(url).openConnection() as HttpURLConnection).apply {
             connectTimeout = 20_000
