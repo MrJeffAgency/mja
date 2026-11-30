@@ -1867,11 +1867,21 @@ printf '%s\n' '{"hookSpecificOutput":{"hookEventName":"PermissionRequest","decis
         }
         val temporary = File(destination.parentFile, "${destination.name}.part")
         var existing = temporary.takeIf(File::isFile)?.length() ?: 0L
-        val connection = URL(url).openConnection() as HttpURLConnection
-        connection.connectTimeout = 20_000
-        connection.readTimeout = 120_000
-        connection.instanceFollowRedirects = true
+        fun openDownload(): HttpURLConnection = (URL(url).openConnection() as HttpURLConnection).apply {
+            connectTimeout = 20_000
+            readTimeout = 120_000
+            instanceFollowRedirects = true
+        }
+        var connection = openDownload()
         if (existing > 0L) connection.setRequestProperty("Range", "bytes=$existing-")
+        // A stale .part file from an older release can be larger than the new asset.
+        // The server answers 416; discard it and start clean instead of looping.
+        if (connection.responseCode == 416 && existing > 0L) {
+            connection.disconnect()
+            temporary.delete()
+            existing = 0L
+            connection = openDownload()
+        }
         check(connection.responseCode in 200..299) { str(R.string.rt_install_download_failed_http, connection.responseCode) }
         val resumed = connection.responseCode == HttpURLConnection.HTTP_PARTIAL && existing > 0L
         if (!resumed) {
@@ -1900,7 +1910,13 @@ printf '%s\n' '{"hookSpecificOutput":{"hookEventName":"PermissionRequest","decis
             error("Downloaded file checksum did not match")
         }
         destination.delete()
-        check(temporary.renameTo(destination)) { "Could not finish download" }
+        if (!temporary.renameTo(destination)) {
+            // A previously extracted bundle can still be open; overwrite it in place.
+            temporary.inputStream().use { input ->
+                FileOutputStream(destination).use { output -> input.copyTo(output) }
+            }
+            check(temporary.delete()) { "Could not remove temporary download" }
+        }
     }
 
     private fun fetchText(url: String): String {

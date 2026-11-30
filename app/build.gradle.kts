@@ -28,7 +28,7 @@ val hasUploadSigning = listOf(
 val runtimeReleaseBaseUrl =
     "https://github.com/mrjeffagency/mja/releases/download/runtime-2026.09.4"
 val appUpdateManifestUrl =
-    "https://github.com/mrjeffagency/mja/releases/download/v1.0.10/mobile-mja-update.json"
+    "https://github.com/mrjeffagency/mja/releases/download/v1.0.11/mobile-mja-update.json"
 // Built-in mja provider. It talks to mja-server running on the same device.
 // The placeholder key keeps the provider setup flow enabled; a local MJA server
 // with proxy authentication disabled accepts it and ignores it.
@@ -93,8 +93,8 @@ android {
         targetSdk = if (playBuild) 36 else 28
         // Keep literal defaults so F-Droid's static manifest parser can detect
         // the tagged release. Gradle properties may still override Play builds.
-        versionCode = 11
-        versionName = "1.0.10"
+        versionCode = 12
+        versionName = "1.0.11"
         providers.gradleProperty("appVersionCode").orNull?.toIntOrNull()?.let { versionCode = it }
         providers.gradleProperty("appVersionName").orNull?.let { versionName = it }
 
