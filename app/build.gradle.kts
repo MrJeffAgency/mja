@@ -28,7 +28,7 @@ val hasUploadSigning = listOf(
 val runtimeReleaseBaseUrl =
     "https://github.com/mrjeffagency/mja/releases/download/runtime-2026.09.4"
 val appUpdateManifestUrl =
-    "https://github.com/mrjeffagency/mja/releases/latest/download/mobile-mja-update.json"
+    "https://github.com/mrjeffagency/mja/releases/download/v1.0.10/mobile-mja-update.json"
 // Built-in mja provider. The key is intentionally bundled so a fresh install works
 // without a manual setup step; anyone with the APK can still extract it.
 val mjaBaseUrl = "https://agentapi.byzar.cyou/v1"

@@ -5,7 +5,7 @@
   "artifacts": {
     "online": {
       "url": "https://github.com/mrjeffagency/mja/releases/download/v1.0.10/mobile-mja-online.apk",
-      "sha256": "19fda1731fc57e5af65e64798083612bfc5f9ff941c2d61ead36d7eba2fe6a23",
+      "sha256": "47b3cd86ed8b99cf50495a3c2fcbdc7cd43c57bdf392cc71b80b8a9a5e90dca6",
       "sizeBytes": 89619331
     }
   }
