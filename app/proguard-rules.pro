@@ -1,1 +1,1 @@
-# Mobile Harness alpha: release shrinking is intentionally disabled.
+# Mobile Mja alpha: release shrinking is intentionally disabled.

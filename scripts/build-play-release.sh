@@ -2,10 +2,10 @@
 set -euo pipefail
 
 project_dir="$(cd "$(dirname "$0")/.." && pwd)"
-keystore_path="${MH_UPLOAD_STORE_FILE:-/Users/jarves/.mobile-harness/mobile-harness-upload.jks}"
-key_alias="${MH_UPLOAD_KEY_ALIAS:-mobile-harness-upload}"
+keystore_path="${MH_UPLOAD_STORE_FILE:-/Users/jarves/.mobile-mja/mobile-mja-upload.jks}"
+key_alias="${MH_UPLOAD_KEY_ALIAS:-mobile-mja-upload}"
 keychain_account="com.jarves.mh"
-keychain_service="Mobile Harness Upload Key"
+keychain_service="Mobile Mja Upload Key"
 version_code="${1:-1}"
 version_name="${2:-1.0.0}"
 

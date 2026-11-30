@@ -42,16 +42,16 @@ This checklist covers the Play-facing work for package `com.jarves.mh`. It does 
 - [ ] Complete Anthropic branding, authentication, licensing, and redistribution review
 - [ ] Resolve or obtain approval for the local executable-runtime architecture
 
-Account-deletion and Play Billing requirements apply only if Mobile Harness later introduces first-party accounts or sells digital subscriptions in the app.
+Account-deletion and Play Billing requirements apply only if Mobile Mja later introduces first-party accounts or sells digital subscriptions in the app.
 
 ## Build configuration
 
 Set upload-signing values outside the repository:
 
 ```bash
-export MH_UPLOAD_STORE_FILE="/absolute/path/mobile-harness-upload.jks"
+export MH_UPLOAD_STORE_FILE="/absolute/path/mobile-mja-upload.jks"
 export MH_UPLOAD_STORE_PASSWORD="..."
-export MH_UPLOAD_KEY_ALIAS="mobile-harness-upload"
+export MH_UPLOAD_KEY_ALIAS="mobile-mja-upload"
 export MH_UPLOAD_KEY_PASSWORD="..."
 ```
 

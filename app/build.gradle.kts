@@ -28,7 +28,7 @@ val hasUploadSigning = listOf(
 val runtimeReleaseBaseUrl =
     "https://github.com/mrjeffagency/mja/releases/download/runtime-2026.09.4"
 val appUpdateManifestUrl =
-    "https://github.com/mrjeffagency/mja/releases/latest/download/mobile-harness-update.json"
+    "https://github.com/mrjeffagency/mja/releases/latest/download/mobile-mja-update.json"
 // Built-in mja provider. The key is intentionally bundled so a fresh install works
 // without a manual setup step; anyone with the APK can still extract it.
 val mjaBaseUrl = "https://agentapi.byzar.cyou/v1"
@@ -197,7 +197,7 @@ tasks.matching { it.name.contains("Offline") && it.name.contains("lint", ignoreC
 
 tasks.register("playReadinessCheck") {
     group = "verification"
-    description = "Checks configuration required before uploading a Mobile Harness Play bundle."
+    description = "Checks configuration required before uploading a Mobile Mja Play bundle."
     doLast {
         check(playBuild) { "Run with -PplayBuild=true." }
         check(privacyPolicyUrl.startsWith("https://")) {

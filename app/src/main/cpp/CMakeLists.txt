@@ -1,8 +1,8 @@
 cmake_minimum_required(VERSION 3.22.1)
-project(mobile_harness_native C ASM)
+project(mobile_mja_native C ASM)
 
 if(NOT ANDROID_ABI STREQUAL "arm64-v8a")
-    message(FATAL_ERROR "Mobile Harness currently supports only arm64-v8a")
+    message(FATAL_ERROR "Mobile Mja currently supports only arm64-v8a")
 endif()
 
 set(PROJECT_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/../../../..")
