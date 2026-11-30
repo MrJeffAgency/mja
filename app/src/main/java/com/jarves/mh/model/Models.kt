@@ -22,10 +22,10 @@ enum class ProviderKind(
     ANTHROPIC("Anthropic API", "Usage billed through Console", ProviderProtocol.ANTHROPIC, "https://api.anthropic.com", "claude-sonnet-4-6"),
     MJA(
         "mja",
-        "Built-in AI · Anthropic-compatible",
+        "Local MJA server · github.com/MrJeffAgency/free-Ai-code",
         ProviderProtocol.ANTHROPIC_GATEWAY,
-        "https://agentapi.byzar.cyou/v1",
-        "claude-sonnet-4-5",
+        "http://127.0.0.1:8083/v1",
+        "nvidia_nim/nvidia/nemotron-3-ultra-550b-a55b",
         fixedBaseUrl = true,
         fixedProtocol = true,
     ),

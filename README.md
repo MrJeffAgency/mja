@@ -180,6 +180,13 @@ Launch the application and follow the interactive setup wizard:
   </tr>
 </table>
 
+> [!TIP]
+> The built-in **mja** provider connects to `mja-server` running on the same phone at
+> `http://127.0.0.1:8083/v1`. If you do not have it installed, get it from
+> [MrJeffAgency/free-Ai-code](https://github.com/MrJeffAgency/free-Ai-code) first.
+> Mobile Mja uses the working local **`nvidia_nim/nvidia/nemotron-3-ultra-550b-a55b`**
+> model by default; the old hosted `adminuse` endpoint has been removed.
+
 ### 3. Create & Build
 1. Tap **New Project** or launch an instant **Quick Project**.
 2. Open the **AI Workspace** and describe what you want to build.
@@ -193,6 +200,7 @@ Mobile Mja uses Claude Code's Anthropic-compatible API protocol. You can connect
 
 | Provider | Integration Type | Streaming | Tool Calling | Status | Notes |
 | :--- | :---: | :---: | :---: | :---: | :--- |
+| **mja** | Local MJA server | Supported | Supported | `Built-in` | Uses [free-Ai-code](https://github.com/MrJeffAgency/free-Ai-code) on `127.0.0.1:8083`; install it if the phone has no server |
 | **Anthropic API** | Direct Key | Supported | Supported | `Recommended` | Primary supported backend |
 | **OpenRouter** | Gateway | Supported | Supported | `Supported` | Routes compatible models through one API key |
 | **DeepSeek** | Direct Key | Supported | Supported | `Supported` | Anthropic-compatible endpoint |

@@ -2173,11 +2173,10 @@ private fun defaultModelsForProvider(kind: ProviderKind, context: android.conten
         DiscoveredModel(ProviderKind.NVIDIA_NIM.defaultModel, "Qwen 2.5 Coder 32B"),
     )
     ProviderKind.MJA -> listOf(
-        DiscoveredModel("claude-sonnet-4-5", "Claude Sonnet 4.5"),
-        DiscoveredModel("claude-3-7-sonnet-latest", "Claude 3.7 Sonnet"),
-        DiscoveredModel("claude-3-5-sonnet-latest", "Claude 3.5 Sonnet"),
-        DiscoveredModel("claude-opus-4-5", "Claude Opus 4.5"),
-        DiscoveredModel("claude-haiku-4-5", "Claude Haiku 4.5"),
+        DiscoveredModel(
+            "nvidia_nim/nvidia/nemotron-3-ultra-550b-a55b",
+            "NVIDIA Nemotron 3 Ultra 550B",
+        ),
     )
     ProviderKind.ANTHROPIC -> listOf(
         DiscoveredModel("claude-3-7-sonnet-20250219", "Claude 3.7 Sonnet (Hybrid)"),

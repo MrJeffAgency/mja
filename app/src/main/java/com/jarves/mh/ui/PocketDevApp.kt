@@ -3382,6 +3382,22 @@ private fun ProviderCredentialsStep(
                 },
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+            if (provider == ProviderKind.MJA) {
+                Spacer(Modifier.height(6.dp))
+                TextButton(
+                    onClick = {
+                        runCatching {
+                            context.startActivity(
+                                Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/MrJeffAgency/free-Ai-code"))
+                                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                            )
+                        }
+                    },
+                    modifier = Modifier.heightIn(min = 36.dp),
+                ) {
+                    Text("No MJA server on your phone? Install it here", fontSize = 12.sp)
+                }
+            }
         }
         item {
             Surface(

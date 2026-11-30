@@ -221,7 +221,7 @@
     <string name="provider_title_custom">Custom API</string>
     <string name="provider_subtitle_claude">Pro, Max, Team or Enterprise</string>
     <string name="provider_subtitle_anthropic">Usage billed through Console</string>
-    <string name="provider_subtitle_mja">Built-in mja AI endpoint</string>
+    <string name="provider_subtitle_mja">Local MJA server · github.com/MrJeffAgency/free-Ai-code</string>
     <string name="provider_subtitle_openrouter">Use your OpenRouter API key</string>
     <string name="provider_subtitle_deepseek">Use your DeepSeek API key</string>
     <string name="provider_subtitle_anthropic_compatible">Anthropic-compatible endpoint</string>

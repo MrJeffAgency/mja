@@ -1,11 +1,11 @@
 {
   "versionCode": 11,
   "versionName": "1.0.10",
-  "notes": "New Backup & Restore in Settings saves your projects, files, chats and settings into one file. Add a password to also save API keys and logins. Restoring adds projects next to the ones you already have, and after a reinstall you can restore from the setup screen. A What's New screen now shows after updates.",
+  "notes": "The built-in mja provider now uses the local MJA server at 127.0.0.1:8083 with the working NVIDIA NIM model. Install mja-server from github.com/MrJeffAgency/free-Ai-code if your phone does not have it. The dead hosted adminuse endpoint has been removed.",
   "artifacts": {
     "online": {
       "url": "https://github.com/mrjeffagency/mja/releases/download/v1.0.10/mobile-mja-online.apk",
-      "sha256": "47b3cd86ed8b99cf50495a3c2fcbdc7cd43c57bdf392cc71b80b8a9a5e90dca6",
+      "sha256": "ce4b3c741715ec4c5a395043f7d4e2ad16b172e780a523eabee3c9ff59299eb8",
       "sizeBytes": 89619331
     }
   }

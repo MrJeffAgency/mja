@@ -29,11 +29,12 @@ val runtimeReleaseBaseUrl =
     "https://github.com/mrjeffagency/mja/releases/download/runtime-2026.09.4"
 val appUpdateManifestUrl =
     "https://github.com/mrjeffagency/mja/releases/download/v1.0.10/mobile-mja-update.json"
-// Built-in mja provider. The key is intentionally bundled so a fresh install works
-// without a manual setup step; anyone with the APK can still extract it.
-val mjaBaseUrl = "https://agentapi.byzar.cyou/v1"
-val mjaApiKey = "Adminuse"
-val mjaModel = "claude-sonnet-4-5"
+// Built-in mja provider. It talks to mja-server running on the same device.
+// The placeholder key keeps the provider setup flow enabled; a local MJA server
+// with proxy authentication disabled accepts it and ignores it.
+val mjaBaseUrl = "http://127.0.0.1:8083/v1"
+val mjaApiKey = "mja-local"
+val mjaModel = "nvidia_nim/nvidia/nemotron-3-ultra-550b-a55b"
 // Local build escape hatch: reuse the native libraries from the official release
 // instead of downloading the NDK and rebuilding PRoot. Normal builds keep CMake.
 val usePrebuiltNative = providers.gradleProperty("usePrebuiltNative").orNull?.toBoolean() == true
@@ -108,11 +109,9 @@ android {
         buildConfigField("String", "MJA_API_KEY", buildConfigString(mjaApiKey))
         buildConfigField("String", "MJA_MODEL", buildConfigString(mjaModel))
 
-        buildConfigField(
-            "String",
-            "TEST_OPENROUTER_API_KEY",
-            "\"\"",
-        )
+        // Reused by the one-time provider migration so existing installs are
+        // repointed from the dead hosted key to the local MJA server.
+        buildConfigField("String", "TEST_OPENROUTER_API_KEY", buildConfigString(mjaApiKey))
     }
 
     flavorDimensions += "runtimeDelivery"

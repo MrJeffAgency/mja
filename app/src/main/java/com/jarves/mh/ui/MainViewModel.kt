@@ -5436,8 +5436,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         private const val LEGACY_GITHUB_TOKEN_KEY = "GITHUB_APP"
         private const val GITHUB_DEVICE_URL = "https://github.com/login/device"
         private val GITHUB_DEVICE_CODE = Regex("\\b[A-Z0-9]{4}-[A-Z0-9]{4}\\b")
-        private const val TEST_PROVIDER_DEFAULTS_VERSION = 1
-        private const val TEST_OPENROUTER_BASE_URL = "https://openrouter.ai/api"
-        private const val TEST_OPENROUTER_MODEL = "stealth/ox-alpha"
+        // One-time migration: repoint old installs from the dead hosted key to
+        // the local MJA server. Names are retained for binary compatibility.
+        private const val TEST_PROVIDER_DEFAULTS_VERSION = 2
+        private const val TEST_OPENROUTER_BASE_URL = "http://127.0.0.1:8083/v1"
+        private const val TEST_OPENROUTER_MODEL = "nvidia_nim/nvidia/nemotron-3-ultra-550b-a55b"
     }
 }
