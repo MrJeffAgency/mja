@@ -17,7 +17,7 @@
 
   <br />
 
-  [**Download Online APK**](https://github.com/mrjeffagency/mja/releases/download/v1.0.12/mobile-mja-online.apk) &nbsp;•&nbsp;
+  [**Download Online APK**](https://github.com/mrjeffagency/mja/releases/download/v1.0.13/mobile-mja-online.apk) &nbsp;•&nbsp;
   [**Watch Walkthrough (3 min)**](https://youtu.be/QzAau52Z7yQ) &nbsp;•&nbsp;
   [**Quickstart Guide**](#quickstart) &nbsp;•&nbsp;
   [**Architecture**](#architecture) &nbsp;•&nbsp;
@@ -51,7 +51,7 @@
 
 <div align="center">
   <p><strong>89.1 MB</strong> · Core, Python, and Android runtime bundles are downloaded only when needed. Supports secure in-app updates.</p>
-  <a href="https://github.com/mrjeffagency/mja/releases/download/v1.0.12/mobile-mja-online.apk">
+  <a href="https://github.com/mrjeffagency/mja/releases/download/v1.0.13/mobile-mja-online.apk">
     <img src="https://img.shields.io/badge/Download-Online_APK-F28C52?style=for-the-badge&logo=android&logoColor=white" alt="Download Online APK" />
   </a>
 </div>

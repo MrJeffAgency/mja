@@ -1,11 +1,11 @@
 {
-  "versionCode": 13,
-  "versionName": "1.0.12",
-  "notes": "Safe rebuild from the working v1.0.10 base. Fixes stale .part files that caused HTTP 416 and handles runtime bundles that cannot be renamed. Uses the local MJA server at 127.0.0.1:8083 with NVIDIA NIM.",
+  "versionCode": 14,
+  "versionName": "1.0.13",
+  "notes": "Fixed the runtime bundle finalize step: stale .part files are discarded, rename failures copy the bundle into place correctly, so unpacking no longer fails with ENOENT. Uses the local MJA server at 127.0.0.1:8083 with NVIDIA NIM.",
   "artifacts": {
     "online": {
-      "url": "https://github.com/mrjeffagency/mja/releases/download/v1.0.12/mobile-mja-online.apk",
-      "sha256": "dd37513efc2ccb894eda0ac9cb5fb07091d1eef8edfd56e12e3a4715b004d760",
+      "url": "https://github.com/mrjeffagency/mja/releases/download/v1.0.13/mobile-mja-online.apk",
+      "sha256": "b54f8367dac07ffbc11f1c27656cc8c5a76b7da651480755949ca9a5059ec9df",
       "sizeBytes": 89619331
     }
   }
