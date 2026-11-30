@@ -62,7 +62,7 @@ private data class RuntimeBundle(
 class RuntimeInstaller(private val context: Context) {
     private val runtimeDir = File(context.filesDir, "runtime")
     private val rootfs = File(runtimeDir, "ubuntu")
-    private val downloads = File(context.cacheDir, "runtime-downloads")
+    private val downloads = File(context.filesDir, "runtime-downloads")
     private val coreReadyMarker = File(rootfs, ".pocket-runtime-ready")
     private val claudeMarker = File(rootfs, ".pocket-claude-version")
     // Read only for migration from Core bundles that embedded Claude Code.
@@ -1011,6 +1011,7 @@ class RuntimeInstaller(private val context: Context) {
             val loadingLabel = str(R.string.rt_install_loading_bundle, bundle.label)
             onProgress(RuntimeInstallProgress(loadingLabel, from, 0, bundle.compressedBytes))
             val temporary = File(downloads, "${bundle.fileName}.part")
+            temporary.parentFile?.mkdirs()
             context.assets.open("runtime/${bundle.fileName}").use { input ->
                 FileOutputStream(temporary).use { output ->
                     val buffer = ByteArray(256 * 1024)
@@ -1878,6 +1879,7 @@ printf '%s\n' '{"hookSpecificOutput":{"hookEventName":"PermissionRequest","decis
             existing = 0L
         }
         val total = connection.contentLengthLong.takeIf { it >= 0L }?.plus(existing) ?: -1L
+        temporary.parentFile?.mkdirs()
         connection.inputStream.use { input ->
             FileOutputStream(temporary, resumed).use { output ->
                 val buffer = ByteArray(128 * 1024)
